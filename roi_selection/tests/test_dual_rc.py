@@ -44,13 +44,20 @@ class ContrastTests(unittest.TestCase):
         self.assertEqual(int(result['union_mask'].sum()), 2)
         self.assertFalse((result['first_mask'] & result['second_mask']).any())
 
-    def test_weak_remaining_contrast_does_not_force_a_second_region(self):
+    def test_explicit_weak_ratio_does_not_force_a_second_region(self):
         labels, sizes, contrast = self.known_regions()
         contrast[1, 2] = contrast[2, 1] = .001
-        result = select_two_pass(labels, sizes, contrast)
+        result = select_two_pass(labels, sizes, contrast, min_second_ratio=.1)
         self.assertEqual(result['diagnostics']['second_status'], 'weak_remaining_contrast')
         self.assertFalse(result['second_mask'].any())
         np.testing.assert_array_equal(result['union_mask'], result['first_mask'])
+
+    def test_default_disables_weak_remaining_contrast_gate(self):
+        labels, sizes, contrast = self.known_regions()
+        contrast[1, 2] = contrast[2, 1] = .001
+        result = select_two_pass(labels, sizes, contrast)
+        self.assertNotEqual(result['diagnostics']['second_status'], 'weak_remaining_contrast')
+        self.assertEqual(result['diagnostics']['second_min_ratio'], 0.0)
 
     def test_uniform_image_and_indistinguishable_remainder_are_empty(self):
         image = np.full((40, 48, 3), 128, np.uint8)

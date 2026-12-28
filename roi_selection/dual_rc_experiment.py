@@ -247,8 +247,8 @@ def parse_args(argv=None):
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--start', type=int, default=1)
     parser.add_argument('--count', type=int, default=20)
-    parser.add_argument('--second-min-ratio', type=float, default=.1,
-                        help='Skip pass-two selection if max remaining raw RC / max first raw RC < ratio (0..1; default .1)')
+    parser.add_argument('--second-min-ratio', type=float, default=0,
+                        help='Skip pass-two selection if max remaining raw RC / max first raw RC < ratio (0..1; default 0 disables this gate)')
     parser.add_argument('--grid', type=int, default=320)
     parser.add_argument('--thresholds', type=int, nargs='+', default=DEFAULT_THRESHOLDS)
     parser.add_argument('--preview-count', type=int, default=20)

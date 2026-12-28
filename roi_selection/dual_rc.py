@@ -39,11 +39,11 @@ def extract_regions(rgb):
     return labels, sizes, spatial * distances
 
 
-def select_two_pass(labels, sizes, contrast, min_second_ratio=.1):
+def select_two_pass(labels, sizes, contrast, min_second_ratio=0):
     """Pixel-weighted Otsu per pass, restricted to valid pixels in pass two.
 
-    min_second_ratio gates the maximum remaining raw score relative to the first
-    maximum. It is a configurable heuristic, not a calibrated importance cutoff.
+    min_second_ratio optionally gates the maximum remaining raw score relative to
+    the first maximum. Default 0 disables this heuristic gate.
     """
     labels, sizes, contrast = np.asarray(labels), np.asarray(sizes), np.asarray(contrast)
     n = len(sizes)
@@ -97,5 +97,5 @@ def select_two_pass(labels, sizes, contrast, min_second_ratio=.1):
                 union_mask=first | second, valid_mask=valid, diagnostics=diagnostics)
 
 
-def detect_two_pass_rc(rgb, min_second_ratio=.1):
+def detect_two_pass_rc(rgb, min_second_ratio=0):
     return select_two_pass(*extract_regions(rgb), min_second_ratio=min_second_ratio)

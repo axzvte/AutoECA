@@ -7,3 +7,4 @@
 *.pt
 *.tar.gz
 *:Zone.Identifier
+n*.egg-info/n.pytest_cache/n

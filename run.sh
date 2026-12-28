@@ -5,7 +5,7 @@ python="${PYTHON_BIN:-python3}"
 pipeline="$root/circuit_processing/scripts/fixed_roi_pipeline.py"
 start="${IMAGE_START:-1}"
 count="${IMAGE_COUNT:-850}"
-threshold="${ROI_THRESHOLD:-85}"
+threshold="${ROI_THRESHOLD:-90}"
 run="${RUN_DIR:-$root/circuit_processing/results/run_$(date +%Y%m%d_%H%M%S)}"
 
 prepare() {
@@ -113,9 +113,9 @@ case "${1:-help}" in
         echo 'Usage: bash run.sh [setup|prepare|verify-original|verify-changed|dc-original|dc-changed|area-compare|all]'
         echo 'prepare/all require ROI_RUN; later stages require RUN_DIR.'
         echo 'IMAGE_START=1 IMAGE_COUNT=850; verification uses a new output folder each time.'
-        echo 'ROI_THRESHOLD=85 by default; use ROI_THRESHOLD=90 for the two-pass RC 90% rectangle.'
+        echo 'ROI_THRESHOLD=90 by default.'
         echo 'CIRCUIT_APPS="fir16 conv3 matmul2" selects the new benchmarks; unset selects all nine.'
-        echo 'area-compare: original RTL/DC flow, adds an exact reference; no image preparation or Bambu.'
+        echo 'area-compare: original RTL/DC flow with an exact reference; no image preparation.'
         echo 'Set ROI_RUN/ROI_THRESHOLD or AREA_FROZEN; optional AREA_COMPARE_DIR and CIRCUIT_APPS.'
         ;;
 esac

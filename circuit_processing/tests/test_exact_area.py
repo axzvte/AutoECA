@@ -191,7 +191,7 @@ endmodule
                 self.assertIn(f'PASS {app} {len(values)}', process.stdout)
 
     @unittest.skipUnless(shutil.which('tclsh'), 'Tcl recording harness required')
-    def test_public_runner_uses_original_flow_without_images_or_bambu(self):
+    def test_public_runner_uses_original_flow_without_images(self):
         harness = self.directory/'recorder.tcl'
         harness.write_text(HARNESS)
         launcher = self.directory/'dc_shell'
@@ -205,7 +205,7 @@ endmodule
                 env = dict(os.environ, PYTHON_BIN=sys.executable, ROI_RUN=str(self.roi),
                            ROI_THRESHOLD='90', AREA_COMPARE_DIR=str(out), CIRCUIT_APPS='fir7 fft8',
                            DC_SHELL=str(launcher), DC_LIB=str(lib), DC_TEST_ANALYZE_LOG=str(out)+'.log',
-                           DC_PERIOD='12.5', IMAGE_DIR='/not/needed', BAMBU_BIN='/not/needed')
+                           DC_PERIOD='12.5', IMAGE_DIR='/not/needed')
                 env.pop('AREA_FROZEN', None)
                 if existing:
                     env['AREA_FROZEN'] = str(self.directory/'changed.json')

@@ -478,7 +478,7 @@ def main():
     images.set_defaults(action=prepare_images)
     roi = commands.add_parser('roi-info', help='Validate the ROI source and report its fixed rectangle')
     roi.add_argument('--roi-run', type=Path, required=True)
-    roi.add_argument('--threshold', type=int, choices=range(1, 101), default=85, metavar='PERCENT')
+    roi.add_argument('--threshold', type=int, choices=range(1, 101), default=90, metavar='PERCENT')
     roi.set_defaults(action=lambda args: print(json.dumps(
         load_roi_rectangle(args.roi_run, args.threshold), indent=2, ensure_ascii=False)))
     prepare = commands.add_parser('freeze', help='Select current fixed hardware without training on images')
@@ -486,7 +486,7 @@ def main():
     prepare.add_argument('--baseline', choices=('original', 'changed'), default='original')
     prepare.add_argument('--reference', type=Path)
     prepare.add_argument('--circuit', type=Path, action='append', default=[])
-    prepare.add_argument('--threshold', type=int, choices=range(1, 101), default=85, metavar='PERCENT')
+    prepare.add_argument('--threshold', type=int, choices=range(1, 101), default=90, metavar='PERCENT')
     prepare.add_argument('--min-bit', type=int, choices=range(8), default=4)
     prepare.add_argument('--max-evaluations', type=int, choices=range(4,100001), default=512, metavar='N')
     prepare.add_argument('--max-candidates', type=int, choices=range(1,10001), default=128, metavar='N')

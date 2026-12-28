@@ -16,7 +16,7 @@ from color_saliency import RC_PARAMS
 from dual_rc import detect_two_pass_rc
 from mask_utils import heatmap, mask_overlay, overlay, read_mask, sample_mask, write_json
 from roi_evaluation import FixationReader, measure, rectangle_mask, summary, write_csv
-from union_frequency_rectangles import threshold_rectangle
+from roi_geometry import threshold_rectangle
 from visualize_fixed_regions import captions, region_view, sheet, tile
 
 HERE = Path(__file__).resolve().parent
@@ -95,7 +95,7 @@ def run(args):
         paths.append(fixation_path)
     for path in paths:
         if not path.is_file():
-            raise FileNotFoundError(f'Missing input: {path}; see DUAL_RC.md for --evaluation options')
+            raise FileNotFoundError(f'Missing input: {path}; see roi_selection/README.md for --evaluation options')
     parameters = dict(image_ids=ids, data=str(data), grid=args.grid,
                       frequency_percentages=percentages, second_min_ratio=args.second_min_ratio,
                       evaluation=args.evaluation, gt_threshold=args.gt_threshold,
@@ -104,7 +104,7 @@ def run(args):
                       dependencies={n: version(n) for n in ('numpy', 'Pillow', 'scipy', 'scikit-image')},
                       scripts={n: fingerprint(HERE / n) for n in (
                           'dual_rc.py', 'dual_rc_experiment.py', 'color_saliency.py', 'mask_utils.py',
-                          'roi_evaluation.py', 'union_frequency_rectangles.py', 'visualize_fixed_regions.py')})
+                          'roi_evaluation.py', 'roi_geometry.py', 'visualize_fixed_regions.py')})
     if args.evaluation == 'full':
         parameters['dependencies']['h5py'] = version('h5py')
     identity = hashlib.sha256(json.dumps(parameters, sort_keys=True).encode()).hexdigest()

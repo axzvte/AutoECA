@@ -112,7 +112,7 @@ def generate_bundle(output, config, *, include_exact=False, applications=None):
     if include_exact:
         manifest['area_comparison'] = dict(
             reference='exact', baseline_family=config['baseline_family'],
-            rtl_flow='original source/IR-derived RTL generator, without Bambu',
+            rtl_flow='original source/IR-derived RTL generator',
             variants=dict(exact='all marked arithmetic exact; original numerical rules retained; no injection',
                           baseline='frozen approximate baseline; no injection',
                           flip_only='baseline plus injection, without compensation; emitted when distinct',

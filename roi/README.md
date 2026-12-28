@@ -17,7 +17,7 @@
 ```bash
 python -m roi.dual_rc_experiment \
   --data "$HOME/datasets/PASCAL-S" --count 20 \
-  --output roi/results/dual_rc_20
+  --output "$PWD/results/roi/dual_rc_20"
 ```
 
 再用新目录跑 850 张：
@@ -25,7 +25,7 @@ python -m roi.dual_rc_experiment \
 ```bash
 python -m roi.dual_rc_experiment \
   --data "$HOME/datasets/PASCAL-S" --count 850 \
-  --output roi/results/dual_rc_850_ratio0
+  --output "$PWD/results/roi/dual_rc_850_ratio0"
 ```
 
 中断后使用完全相同的命令并添加 `--resume` 继续；改变参数时使用新输出目录。只需要原图和物体标注时用 `--evaluation objects`，不评价时用 `--evaluation none`；默认 `full` 同时使用人工标注和原始注视点。

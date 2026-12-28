@@ -40,7 +40,7 @@ $HOME/datasets/PASCAL-S/
 
 ```bash
 export DATA_DIR="$HOME/datasets/PASCAL-S"
-export ROI_RUN="$PWD/roi/results/dual_rc_850_ratio0"
+export ROI_RUN="$PWD/results/roi/dual_rc_850_ratio0"
 
 python -m roi.dual_rc_experiment \
   --data "$DATA_DIR" --count 850 --output "$ROI_RUN"
@@ -53,7 +53,7 @@ python -m roi.dual_rc_experiment \
 沿用上一步生成的 ROI 统计目录，冻结九个应用的原基准和调整基准：
 
 ```bash
-export ROI_RUN="$PWD/roi/results/dual_rc_850_ratio0"
+export ROI_RUN="$PWD/results/roi/dual_rc_850_ratio0"
 export ROI_THRESHOLD=90
 export IMAGE_DIR="$DATA_DIR/datasets/imgs/pascal"
 export RUN_DIR="$PWD/results/run_$(date +%Y%m%d_%H%M%S)"
@@ -88,6 +88,43 @@ bash run.sh dc-changed
 
 需要精确版、基准近似版和植入后版本的统一面积对照时，可运行 `bash run.sh area-compare`，结果位于新的 `AREA_COMPARE_DIR/dc/area_summary.csv`。
 
+## 4. 输出目录约定
+
+所有本地运行结果统一放在顶层 `results/`，不纳入 Git：
+
+- `results/roi/<实验名>/`：两轮 RC 统计结果。
+- `results/run_<时间戳>/`：完整配置、图片验证和 RTL 输出。
+- `results/smoke/<实验名>/`：小规模试跑输出。
+- `results/area_compare/`、`results/dc_area/`：面积对照和 DC 输出。
+
+这些目录在 VS Code 中可见。重跑时使用带时间戳的新目录，不要覆盖旧结果。
+
+## 5. 小规模试跑
+
+先复用 850 张图生成的 ROI 统计，只处理前 20 张图像，不运行 DC：
+
+```bash
+export ROI_RUN="$PWD/results/roi/dual_rc_850_ratio0"
+export ROI_THRESHOLD=90
+export IMAGE_DIR="$HOME/datasets/PASCAL-S/datasets/imgs/pascal"
+export IMAGE_COUNT=20
+export RUN_DIR="$PWD/results/smoke/run_$(date +%Y%m%d_%H%M%S)"
+
+bash run.sh prepare
+bash run.sh verify-original
+bash run.sh verify-changed
+```
+
+仅试跑两轮 RC 时，可使用 20 张图并输出到 `results/roi/dual_rc_20`：
+
+```bash
+python -m roi.dual_rc_experiment \
+  --data "$HOME/datasets/PASCAL-S" --count 20 \
+  --output "$PWD/results/roi/dual_rc_20"
+```
+
+注意：电路小规模试跑应沿用 850 张图的 ROI 统计，只缩小 `IMAGE_COUNT`；20 张图生成的 90% 矩形不是论文口径。
+
 ## 仓库结构
 
 ```text
@@ -105,4 +142,4 @@ run.sh      主流程命令入口
 python -m unittest discover -s tests -v
 ```
 
-部分测试需要 `iverilog`/`vvp`、`tclsh` 等额外工具，缺少时会跳过对应测试。本地生成的 `results/`、`build/`、`__pycache__/` 和 `.venv/` 由 `.gitignore` 忽略，并在 VS Code 资源管理器中默认隐藏。
+部分测试需要 `iverilog`/`vvp`、`tclsh` 等额外工具，缺少时会跳过对应测试。本地生成的 `results/`、`build/`、`__pycache__/` 和 `.venv/` 由 `.gitignore` 忽略。`results/` 在 VS Code 中保持可见；`build/`、`__pycache__/` 和 `.venv/` 在资源管理器中隐藏。

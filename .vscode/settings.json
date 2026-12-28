@@ -1,8 +1,7 @@
-﻿{
+{
   "files.exclude": {
     "**/__pycache__": true,
     "**/.venv": true,
-    "**/build": true,
-    "**/results": true
+    "**/build": true
   }
 }

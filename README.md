@@ -101,6 +101,8 @@ run.sh               主流程命令入口
 requirements.txt     两个模块的依赖汇总
 ```
 
+本地生成的 `results/`、`build/`、`__pycache__/` 和 `.venv/` 由 `.gitignore` 忽略；`.vscode/settings.json` 使 VS Code 资源管理器默认隐藏这些本地目录，终端仍可访问。
+
 ## 测试
 
 ```bash
